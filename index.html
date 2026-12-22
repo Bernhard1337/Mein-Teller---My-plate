@@ -374,7 +374,7 @@ details.card.past>summary{padding:12px 16px}details.card.past>.pb{padding:0 16px
 .mc.pad{background:none}.mc.fut{background:none;color:var(--mute);font-weight:400;opacity:.5;cursor:default}.mc.leer{background:none;border:1px dashed var(--line);color:var(--mute);font-weight:400}
 .mc.ok{background:var(--gruen);color:#fff}.mc.leicht{background:var(--gelb);color:#1a1a1e}.mc.grob{background:var(--rot);color:#fff}.mc.un{background:var(--line);color:var(--mute)}
 .mc.td{outline:2px solid var(--ink);outline-offset:1px}.mc i{display:flex;gap:4px;height:6px}
-.dp,.dt{display:inline-block;width:6px;height:6px;border-radius:50%;background:#fff}.dt{border-radius:1px}.mc.leicht .dp,.mc.leicht .dt,.mc.un .dp,.mc.un .dt,.mc.leer .dp,.mc.leer .dt{background:var(--ink)}
+.mc .dp,.mc .dt,.mleg .dp,.mleg .dt{display:inline-block;width:6px;height:6px;border-radius:50%;background:#fff}.mc .dt,.mleg .dt{border-radius:1px}.mc.leicht .dp,.mc.leicht .dt,.mc.un .dp,.mc.un .dt,.mc.leer .dp,.mc.leer .dt{background:var(--ink)}
 .mleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mute);margin-top:12px}.mleg span{display:inline-flex;align-items:center;gap:4px}.mleg i{width:12px;height:12px;border-radius:4px;display:inline-block}
 .mleg i.ok{background:var(--gruen)}.mleg i.leicht{background:var(--gelb)}.mleg i.grob{background:var(--rot)}.mleg i.un{background:var(--line)}.mleg .dp,.mleg .dt{background:var(--ink)}
 #monCard .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}@media(min-width:560px){#monCard .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -522,7 +522,7 @@ try{if(localStorage.getItem('teller-look')==='gruen')document.documentElement.se
       <label>Minuten<input id="exMin" inputmode="numeric" placeholder="20"></label>
       <label>kcal laut App (optional)<input id="exKcal" inputmode="numeric" placeholder="–"></label>
     </div>
-    <div class="row"><span class="sp"></span><button class="pri" id="exSave">Eintragen</button></div>
+    <div class="row"><span class="note" id="exDay"></span><span class="sp"></span><button class="pri" id="exSave">Eintragen</button></div>
   </div>
   <div id="programs"></div>
   <div class="card"><h2>Wochenplan</h2><table style="margin-bottom:8px"><tbody><tr><td>Montag</td><td>Einstieg Brust &amp; Bauch</td></tr><tr><td>Dienstag</td><td>30 min zügig gehen</td></tr><tr><td>Mittwoch</td><td>Einstieg Ganzkörper</td></tr><tr><td>Donnerstag</td><td>Einstieg Brust &amp; Bauch</td></tr><tr><td>Fr – So</td><td>Spaziergang, frei</td></tr></tbody></table><p class="note" style="margin-bottom:16px">Brust braucht 48 h Pause, deshalb nicht zwei Tage hintereinander. Steigern: nach 2–3 Wochen auf Stufe 2. Liegestütz leichter machen: höhere Kante (Tisch statt Couch) oder an der Wand.</p><h2>Deine Trainings</h2><div id="whist"></div><p class="note">Am besten zwischen 19:00 und 20:30, damit der Puls vor dem Schlafen wieder unten ist. Ziel: 3–4× pro Woche.</p></div>
@@ -580,7 +580,7 @@ try{if(localStorage.getItem('teller-look')==='gruen')document.documentElement.se
 <div class="tabbar"><nav class="tabs" role="tablist" aria-label="Bereiche"><button role="tab" class="tab" data-tab="heute" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/></svg><span>Heute</span></button><button role="tab" class="tab" data-tab="kantine" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 21V3c-2.2 1.4-3 4-3 7v3h3"/></svg><span>Kantine</span></button><button role="tab" class="tab" data-tab="auswertung" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><span>Statistik</span></button><button role="tab" class="tab" data-tab="essen" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-1.5-2-5-2.4-6.5.5C4 10.4 5.6 16 8 19c1.3 1.6 2.6 1.6 4 .8 1.4.8 2.7.8 4-.8 2.4-3 4-8.6 2.5-11.5C17 4.6 13.5 5 12 7z"/><path d="M12 7c0-2 .8-3.3 2.2-4"/></svg><span>Essen</span></button><button role="tab" class="tab" data-tab="training" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg><span>Training</span></button><button role="tab" class="tab" data-tab="profil" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.2 4.2-6.5 8-6.5s7 2.3 8 6.5"/></svg><span>Profil</span></button></nav></div>
 <script>
 {
-const APP_VERSION='2026.12.18-2';
+const APP_VERSION='2026.12.22-1';
 const SLOTS=[['arbeit','9 Uhr Arbeit'],['mittag','Mittag'],['jause','Abendjause'],['snack','Snack'],['drink','Getränk']];
 const SL=Object.fromEntries(SLOTS);
 const AMP={gruen:'Grün',gelb:'Gelb',rot:'Rot'};
@@ -946,7 +946,7 @@ function weightCard(){const W=wData(),t=num(S.profile.target),last=W.pts.length?
   else if(t)prog=row('Ziel','erreicht','');
   const d=W.cur!==null&&W.prev!==null?W.cur-W.prev:null;
   return `<div class="card"><h2>Gewicht &amp; Prognose</h2><div class="kpis" style="margin-bottom:8px">${row(W.cur!==null?'Ø letzte 7 Tage':'Startgewicht',kgf(base)+' kg','')}${row('vs. Vorwoche',d===null?'–':(d>0?'+':'')+kgf(d)+' kg','')}${row('bis zum Ziel',t?kgf(Math.max(0,rest))+' kg':'–',t?'Ziel '+kgf(t)+' kg':'')}${prog}</div>
-  ${W.pts.length>=2?'<div class="fig" style="min-height:200px"><svg id="wsvg"></svg></div><p class="note">Punkte = Messungen, Linie = 7-Tage-Schnitt. Einzelne Tage schwanken 1–2 kg, es zählt der Trend.</p>':'<p class="note">Jeden Morgen wiegen und eintragen: ab 2 Messungen siehst du die Kurve, ab 5 Messungen über eine Woche die Prognose.</p>'}${bmiHTML(last)}</div>`}
+  ${W.pts.length>=2?'<div class="fig" style="min-height:200px"><svg id="wsvg"></svg></div><p class="note">Kurve: letzte '+range+' Tage. Punkte = Messungen, Linie = 7-Tage-Schnitt. Einzelne Tage schwanken 1–2 kg, es zählt der Trend.</p>':'<p class="note">Jeden Morgen wiegen und eintragen: ab 2 Messungen siehst du die Kurve, ab 5 Messungen über eine Woche die Prognose.</p>'}${bmiHTML(last)}</div>`}
 
 /* ---------- BMI ---------- */
 const BMIZ=[[15,16,'#2b4fd6','Starkes Untergewicht'],[16,18.5,'#5b9bf5','Untergewicht'],[18.5,25,'#1fc4c6','Normalgewicht'],[25,30,'#f3c62f','Übergewicht'],[30,35,'#f5982c','Adipositas Grad I'],[35,40,'#f0405a','Adipositas Grad II']];
@@ -984,8 +984,9 @@ function mzCard(){const L=mzList();if(!L.length)return'';const f=(k)=>L.filter(d
   const ch=(A,k,l)=>A.length>=2?`${l} ${dcm(num(A[A.length-1][k])-num(A[0][k]))} cm seit ${fmtD(A[0].date)}`:'';const s=[ch(W,'waist','Bauch'),ch(C,'chest','Brust')].filter(Boolean).join(' · ');
   return `<div class="card"><h2>Bauch &amp; Brust</h2>${ins.length?`<ul class="ins">${ins.map(([c,t])=>`<li class="${c}">${t}</li>`).join('')}</ul>`:''}${s?`<p style="font-weight:700;margin:4px 0 10px">${s}</p>`:''}${mzTable(8)}<p class="note">1× pro Woche messen. Bauch kleiner bei gleichem Gewicht heißt: Fett weg, Muskeln da.</p></div>`}
 let wObs=null;
-function drawWeight(){const s=$('#wsvg');if(!s)return;const P=wData().pts,t=num(S.profile.target);
-  const ma=P.map(p=>{const q=P.filter(o=>o.x>p.x-7&&o.x<=p.x);return{x:p.x,w:q.reduce((a,o)=>a+o.w,0)/q.length}});
+function drawWeight(){const s=$('#wsvg');if(!s)return;const PA=wData().pts,t=num(S.profile.target);
+  const MA=PA.map(p=>{const q=PA.filter(o=>o.x>p.x-7&&o.x<=p.x);return{x:p.x,w:q.reduce((a,o)=>a+o.w,0)/q.length}});
+  const inR=p=>p.x>-range,P=PA.filter(inR).length>=2?PA.filter(inR):PA.slice(-2),ma=MA.filter(p=>p.x>=P[0].x);
   let lw=0,lh=0;const draw=()=>{if(!s.isConnected)return;const Wd=s.clientWidth,H=s.clientHeight;if(!Wd||!H||(Wd===lw&&H===lh))return;lw=Wd;lh=H;const pl=34,pr=12,pt=16,pb=24;let lo=Math.min(...P.map(p=>p.w))-1,hi=Math.max(...P.map(p=>p.w))+1;const showT=t&&t>=lo-3;if(showT)lo=Math.min(lo,t-0.5);
     const x0=P[0].x,x1=Math.max(P[P.length-1].x,x0+1),X=v=>pl+(v-x0)/(x1-x0)*(Wd-pl-pr),Y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb);let g='';
     for(const v of [...new Set([Math.ceil(lo),Math.round((lo+hi)/2),Math.floor(hi)])])g+=`<line x1="${pl}" x2="${Wd-pr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="var(--line)"/><text x="${pl-6}" y="${(Y(v)+4).toFixed(1)}" font-size="11" fill="var(--mute)" text-anchor="end">${v}</text>`;
@@ -1247,7 +1248,8 @@ const lvlOpen=()=>{try{return JSON.parse(localStorage.getItem('mein-teller-lvl')
 document.addEventListener('toggle',e=>{const k=e.target&&e.target.dataset&&e.target.dataset.lvl;if(!k)return;const o=lvlOpen();o[k]=e.target.open;try{localStorage.setItem('mein-teller-lvl',JSON.stringify(o))}catch(x){}},true);
 function renderPrograms(){const lo=lvlOpen();
   $('#programs').innerHTML=[1,2,3].map(l=>{const ps=PROGS.filter(p=>p.lvl===l),mn=Math.min(...ps.map(p=>p.min)),mx=Math.max(...ps.map(p=>p.min));return `<details class="fold lvlf" data-lvl="${l}"${lo[l]?' open':''}><summary><h2 class="lvlh">${LVL[l][0]}</h2><span class="fs">${ps.length}&nbsp;${ps.length===1?'Workout':'Workouts'} · ${mn===mx?mn:mn+'–'+mx}&nbsp;min</span></summary><p class="note" style="margin:0 0 10px">${LVL[l][1]}</p>`+ps.map(p=>`<div class="card prog"><div><h3>${p.name} · ${p.min} min</h3><p>${p.desc}</p><p>${p.rounds[0].filter(e=>e!=='march').map(e=>EX[e][0]).join(' · ')}${p.rounds.length>1&&p.rounds[1].join()!==p.rounds[0].join()?' / '+p.rounds[1].filter(e=>e!=='march').map(e=>EX[e][0]).join(' · '):''}</p></div><button class="pri" data-prog="${p.id}">Start</button></div>`).join('')+'</details>'}).join('')}
-function renderHist(){const rows=[];for(let i=0;i<14;i++){const k=addD(today(),-i),d=S.days[k];for(const w of ((d&&d.workouts)||[]))rows.push([k,w])}
+const exDayLbl=k=>k===today()?'heute':k===addD(today(),-1)?'gestern':fmtD(k);
+function renderHist(){$('#exDay').textContent='Für '+exDayLbl(date);const rows=[];for(let i=0;i<14;i++){const k=addD(today(),-i),d=S.days[k];for(const w of ((d&&d.workouts)||[]))rows.push([k,w])}
   $('#whist').innerHTML=rows.length?`<table><thead><tr><th>Tag</th><th>Programm</th><th class="r">min</th></tr></thead><tbody>${rows.map(([k,w])=>`<tr><td>${esc(fmtD(k))}</td><td>${w.p==='ext'?esc(w.name||'Training')+(w.note?' · '+esc(w.note):'')+(w.kcal?' · '+fmt(w.kcal)+' kcal':''):esc((PROGS.find(p=>p.id===w.p)||{name:'Training'}).name)}</td><td class="r num">${fmt(w.min)}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">Noch kein Training in den letzten 14 Tagen.</p>'}
 let TM=null,ac=null;
 function beep(f,d,v){try{if(!ac)return;const t=ac.currentTime,g=ac.createGain();g.gain.setValueAtTime(v||.25,t);g.gain.exponentialRampToValueAtTime(.001,t+d);g.connect(ac.destination);for(const [ty,ff] of v>.5?[['square',f],['sawtooth',f*1.005]]:[['sine',f]]){const o=ac.createOscillator();o.type=ty;o.frequency.value=ff;o.connect(g);o.start(t);o.stop(t+d)}}catch(e){}}
@@ -1400,10 +1402,10 @@ for(const [id,f] of [['mzWaist','waist'],['mzChest','chest']])$('#'+id).addEvent
   const d=day(k);if(v===null)delete d[f];else d[f]=Math.round(v*10)/10;saveDay(k);if(date===dt)fillMz();toast(v===null?'Messung gelöscht':`${f==='waist'?'Bauch':'Brust'} ${cm1(v)} gespeichert`)});
 $('#t-auswertung .seg').addEventListener('click',e=>{const b=e.target.closest('[data-range]');if(!b)return;range=+b.dataset.range;for(const x of $$('[data-range]'))x.setAttribute('aria-pressed',String(x===b));renderStats()});
 $('#coachBtn').onclick=coach;
-$('#exSave').onclick=async()=>{const m=nz($('#exMin').value,300);if(!m)return toast('Minuten eintragen');
-  const wm=chkWorkout($('#exMin').value,$('#exKcal').value);if(wm.length&&!(await plausAsk(wm)))return refocus(wm[0].includes('kcal')?$('#exKcal'):$('#exMin'));const d=day(today());d.workouts=d.workouts||[];
-  d.workouts.push({p:'ext',name:$('#exName').value.trim().slice(0,40)||'Training',note:$('#exNote').value.trim().slice(0,60),min:m,kcal:nz($('#exKcal').value,3000)||null,t:new Date().toTimeString().slice(0,5)});
-  saveDay(today());$('#exMin').value='';$('#exKcal').value='';$('#exNote').value='';renderDyn();renderHist();toast(`Training eingetragen: ${m} min`)};
+$('#exSave').onclick=async()=>{const dt=date,m=nz($('#exMin').value,300);if(!m)return toast('Minuten eintragen');
+  const wm=chkWorkout($('#exMin').value,$('#exKcal').value);if(wm.length&&!(await plausAsk(wm)))return refocus(wm[0].includes('kcal')?$('#exKcal'):$('#exMin'));const d=day(dt);d.workouts=d.workouts||[];
+  d.workouts.push({p:'ext',name:$('#exName').value.trim().slice(0,40)||'Training',note:$('#exNote').value.trim().slice(0,60),min:m,kcal:nz($('#exKcal').value,3000)||null,t:dt===today()?new Date().toTimeString().slice(0,5):null});
+  saveDay(dt);$('#exMin').value='';$('#exKcal').value='';$('#exNote').value='';renderDyn();renderHist();toast(`Training für ${exDayLbl(dt)} eingetragen: ${m} min`)};
 $('#goProf').onclick=()=>show('profil');
 $('#ideasBtn').onclick=ideas;
 $('#nutri').addEventListener('click',e=>{if(e.target.closest('#fillN'))return fillNutri();const b=e.target.closest('[data-sug]');if(!b)return;const [sl,i]=b.dataset.sug.split(':'),x=SUG[sl][+i];if(!x)return;
