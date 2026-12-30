@@ -388,6 +388,13 @@ details.card.past>summary{padding:12px 16px}details.card.past>.pb{padding:0 16px
 
 /* ---------- Deine Hebel 18.12.2026 ---------- */
 .hh{font-size:15px;margin:16px 0 4px}.hrow{display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.hrow b{display:block;font-size:15px;font-weight:600}.hrow small{color:var(--mute);font-size:13px}.hrow:not(:has(.add)){grid-template-columns:minmax(0,1fr)}
+
+/* ---------- Packung 30.12.2026 ---------- */
+#packCard{scroll-margin-top:12px}#packCard[hidden],#pkMsg:empty{display:none}.pk-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.pk-top h2{margin:0}
+.pk-cam{position:relative;margin-bottom:12px;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:4/3;max-height:320px;width:100%}.pk-cam[hidden]{display:none}.pk-cam video{width:100%;height:100%;object-fit:cover;display:block}.pk-cam i{position:absolute;left:8%;right:8%;top:50%;height:2px;background:var(--rot)}
+.pk-num{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:12px}
+.pk-form{display:grid;gap:12px}.pk-form label{display:grid;gap:4px;font-size:13px;color:var(--mute)}.pk-form .row{margin-top:0}
+.pk-res{margin:0;font-size:15px}.pk-res b{font-size:20px;font-weight:600}.pk-warn{margin:0;font-size:14px;padding-left:20px;position:relative}.pk-warn::before{content:"";position:absolute;left:4px;top:7px;width:8px;height:8px;border-radius:50%;background:var(--gelb)}
 </style>
 <script>// Design vor dem ersten Zeichnen setzen (verhindert Aufblitzen)
 try{if(localStorage.getItem('teller-look')==='gruen')document.documentElement.setAttribute('data-look','gruen')}catch(e){}
@@ -417,6 +424,7 @@ try{if(localStorage.getItem('teller-look')==='gruen')document.documentElement.se
     <textarea id="desc" placeholder="Was hast du gegessen? z.B. Leberkässemmel mit Senf, Cola 0,5 l"></textarea>
     <div class="row">
       <label class="photo">Foto<input type="file" id="photo" accept="image/*" multiple></label>
+      <button class="ghost" id="packBtn" aria-expanded="false" aria-controls="packCard">Barcode</button>
       <span id="prev" aria-label="Fotos"></span>
       <span class="sp"></span>
       <button class="ghost" id="manual">Eintragen</button>
@@ -425,6 +433,7 @@ try{if(localStorage.getItem('teller-look')==='gruen')document.documentElement.se
     <p class="status" id="status"></p>
     <p class="note" id="aiNote"></p>
   </div>
+  <div class="card" id="packCard" hidden></div>
   <div class="card" id="pending" hidden></div>
   <div class="card water">
     <h2>Wasser <span class="num" id="wTxt">0 / 2,0 l</span></h2>
@@ -580,7 +589,7 @@ try{if(localStorage.getItem('teller-look')==='gruen')document.documentElement.se
 <div class="tabbar"><nav class="tabs" role="tablist" aria-label="Bereiche"><button role="tab" class="tab" data-tab="heute" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/></svg><span>Heute</span></button><button role="tab" class="tab" data-tab="kantine" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 21V3c-2.2 1.4-3 4-3 7v3h3"/></svg><span>Kantine</span></button><button role="tab" class="tab" data-tab="auswertung" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><span>Statistik</span></button><button role="tab" class="tab" data-tab="essen" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-1.5-2-5-2.4-6.5.5C4 10.4 5.6 16 8 19c1.3 1.6 2.6 1.6 4 .8 1.4.8 2.7.8 4-.8 2.4-3 4-8.6 2.5-11.5C17 4.6 13.5 5 12 7z"/><path d="M12 7c0-2 .8-3.3 2.2-4"/></svg><span>Essen</span></button><button role="tab" class="tab" data-tab="training" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg><span>Training</span></button><button role="tab" class="tab" data-tab="profil" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.2 4.2-6.5 8-6.5s7 2.3 8 6.5"/></svg><span>Profil</span></button></nav></div>
 <script>
 {
-const APP_VERSION='2026.12.22-1';
+const APP_VERSION='2026.12.30-1';
 const SLOTS=[['arbeit','9 Uhr Arbeit'],['mittag','Mittag'],['jause','Abendjause'],['snack','Snack'],['drink','Getränk']];
 const SL=Object.fromEntries(SLOTS);
 const AMP={gruen:'Grün',gelb:'Gelb',rot:'Rot'};
@@ -866,6 +875,76 @@ function renderStats(){const g=goal(),days=[];for(let i=range-1;i>=0;i--){const 
   $('#stats').insertAdjacentHTML('afterbegin',weightCard()+mzCard()+weekStatCard()+monthCard());drawWeight();
   renderCoach()}
 /* ---------- Deine Hebel (18.12.2026, nur eigene Daten, ohne KI) ---------- */
+/* ---------- Packung: echte Werte pro 100 g statt Schätzung ---------- */
+// packScan ist nur in der GitHub-Version gesetzt (Barcode + Open Food Facts); das Artifact darf keine fremden Server abrufen.
+let packScan=null;
+/* ---------- Barcode (nur GitHub-Version): Kamera + Open Food Facts ---------- */
+const eanOk=c=>{if(!/^(\d{8}|\d{12,13})$/.test(c))return false;const d=[...c].map(Number),k=d.pop();return(10-d.reverse().reduce((a,x,i)=>a+x*(i%2?1:3),0)%10)%10===k};
+let zxP=null;const loadZx=()=>zxP||(zxP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='zxing-ean.js';s.onload=()=>res(window.ZXingEAN);s.onerror=()=>{zxP=null;s.remove();rej(new Error('zxing'))};document.head.append(s)}));
+async function mkReader(){if('BarcodeDetector' in window){try{const f=await BarcodeDetector.getSupportedFormats(),w=['ean_13','ean_8','upc_a'].filter(x=>f.includes(x));if(w.includes('ean_13')){const d=new BarcodeDetector({formats:w});return async v=>{const r=await d.detect(v);return r.length?r[0].rawValue:null}}}catch(e){}}
+  const Z=await loadZx(),c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});
+  return async v=>{const w=v.videoWidth,h=v.videoHeight;if(!w)return null;const f=Math.min(1,1000/w);c.width=Math.round(w*f);c.height=Math.round(h*f);x.drawImage(v,0,0,c.width,c.height);return Z.decode(x.getImageData(0,0,c.width,c.height))}}
+packScan={st:null,run:0,
+  html:()=>`<div class="pk-cam" id="pkCam" hidden><video id="pkVid" playsinline muted></video><i></i></div><form class="pk-num" id="pkNum"><input id="pkCode" inputmode="numeric" autocomplete="off" placeholder="oder Nummer unter dem Barcode" aria-label="Barcode-Nummer"><button class="ghost">Suchen</button></form>`,
+  stop(){this.run++;if(this.st){this.st.getTracks().forEach(t=>t.stop());this.st=null}const c=$('#pkCam');if(c)c.hidden=true},
+  async start(){const me=++this.run;$('#pkNum').onsubmit=e=>{e.preventDefault();this.find($('#pkCode').value.replace(/\D/g,''))};
+    if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia))return packMsg('Keine Kamera verfügbar – Nummer eintippen.');
+    packMsg('Kamera startet …');let st;try{st=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}})}
+    catch(e){if(me===this.run)packMsg(e&&e.name==='NotAllowedError'?'Kamera nicht erlaubt – in den Browser-Einstellungen freigeben oder Nummer eintippen.':'Keine Kamera gefunden – Nummer eintippen.');return}
+    if(me!==this.run){st.getTracks().forEach(t=>t.stop());return}this.st=st;const v=$('#pkVid');v.srcObject=st;$('#pkCam').hidden=false;
+    try{await v.play();const read=await mkReader();if(me!==this.run)return;packMsg('Barcode an die rote Linie halten.');let last='';
+      while(me===this.run){let c=null;try{c=await read(v)}catch(e){}if(me!==this.run)return;if(c&&eanOk(c)){if(c===last){if(navigator.vibrate)navigator.vibrate(60);return this.find(c)}last=c}await new Promise(r=>setTimeout(r,120))}}
+    catch(e){if(me===this.run){this.stop();packMsg('Scanner konnte nicht starten – Nummer eintippen.')}}},
+  async find(code){this.stop();if(!eanOk(code))return packMsg('Nummer stimmt nicht – bitte alle Ziffern unter dem Barcode prüfen.');const run=++packRun;$('#pkCode').value=code;$('#pkForm').innerHTML='';packMsg('Suche '+code+' …');
+    const ac=new AbortController(),t=setTimeout(()=>ac.abort(),12000),foto=sample&&canImg?' Fotografier stattdessen die Nährwerttabelle.':' Trag es über „Eintragen“ selbst ein.';
+    try{const r=await fetch('https://world.openfoodfacts.org/api/v2/product/'+code+'.json?fields=product_name,product_name_de,brands,nutriments,serving_quantity,product_quantity,product_quantity_unit,nutrition_data_per,allergens_tags',{signal:ac.signal,referrerPolicy:'no-referrer',credentials:'omit'});
+      if(run!==packRun)return;if(r.status===429||r.status===503)throw{message:'Open Food Facts ist gerade überlastet – in einer Minute nochmal.'};
+      if(r.status!==404&&!r.ok)throw{message:'Open Food Facts antwortet nicht (Fehler '+r.status+').'};
+      const j=await r.json();if(run!==packRun)return;if(!j||!j.product)return packMsg('Produkt nicht in der Datenbank.'+foto);const p=offMap(j.product);
+      if(p.kcal===null)return packMsg((p.name||'Produkt')+': gefunden, aber ohne Nährwerte.'+foto);packShow(p)}
+    catch(e){if(run===packRun)packMsg(e&&e.message&&!(e instanceof Error)?e.message:'Keine Verbindung zu Open Food Facts – Internet prüfen.')}finally{clearTimeout(t)}}};
+function offMap(o){const n=o.nutriments||{},g=k=>num(n[k+'_100g']),kj=g('energy-kj')??g('energy'),nm=String(o.product_name_de||o.product_name||'').trim(),br=String(o.brands||'').split(',')[0].trim();
+  return packNorm({name:br&&nm&&!nm.toLowerCase().includes(br.toLowerCase())?br+' '+nm:nm||br,unit:/^(ml|cl|l)$/i.test(o.product_quantity_unit||'')||o.nutrition_data_per==='100ml'?'ml':'g',kcal:g('energy-kcal')??(kj===null?null:kj/4.184),eiweiss:g('proteins'),kh:g('carbohydrates'),zucker:g('sugars'),fett:g('fat'),ballast:g('fiber'),portion:num(o.serving_quantity)||null,pack:num(o.product_quantity)||null,gluten:(o.allergens_tags||[]).includes('en:gluten'),src:'off'})}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&packScan.st){packScan.stop();packMsg('Kamera pausiert – zum Weiterscannen „Barcode“ zweimal antippen.')}});
+let packP=null,packRun=0;
+const pkN=(v,mx)=>{const n=num(v);return n===null||n<0||n>mx?null:n};
+// Ampel aus den Packungswerten, gleiche Logik wie im KI-Prompt: Energiedichte, Eiweiß, Ballaststoffe
+function packAmp(p){const k=p.kcal,e=(p.eiweiss||0)*4/Math.max(1,k);if(p.unit==='ml')return k<=10?'gruen':e>=.15?'gelb':'rot';
+  if(k<=120&&!(p.zucker>12&&e<.2)||k<=200&&e>=.4)return'gruen';if(p.zucker>22.5&&e<.2)return'rot';return k<=350||e>=.25||p.ballast>=6?'gelb':'rot'}
+function packNorm(r){r=r||{};const o={name:String(r.name||'').trim().slice(0,80),unit:r.unit==='ml'?'ml':'g',kcal:pkN(r.kcal,950),portion:pkN(r.portion,2000),pack:pkN(r.pack,5000),gluten:!!r.gluten,src:r.src||''};
+  for(const f of['eiweiss','kh','fett','ballast','zucker'])o[f]=pkN(r[f],100);return o}
+function packItem(p,g){const f=g/100,sc=v=>v==null?null:Math.round(v*f);return{name:p.name,menge:String(g).replace('.',',')+' '+p.unit,kcal:sc(p.kcal),eiweiss:sc(p.eiweiss)||0,kh:sc(p.kh),fett:sc(p.fett),ballast:sc(p.ballast),ampel:packAmp(p),man:1,manK:1,pk:1}}
+function packClose(){packRun++;packP=null;if(packScan)packScan.stop();const c=$('#packCard');c.hidden=true;c.innerHTML='';$('#packBtn').setAttribute('aria-expanded','false')}
+function packMsg(t){const e=$('#pkMsg');if(e)e.textContent=t||''}
+function packOpen(){packClose();const c=$('#packCard');c.hidden=false;$('#packBtn').setAttribute('aria-expanded','true');
+  c.innerHTML=`<div class="pk-top"><h2>${packScan?'Barcode scannen':'Werte von der Packung'}</h2><button class="x" id="pkX" aria-label="Schließen">×</button></div>${packScan?packScan.html():''}
+  ${sample&&canImg?`<label class="photo">Nährwerttabelle fotografieren<input type="file" id="pkFoto" accept="image/*"></label>`:packScan?'':'<p class="note" style="margin:0">Dafür muss Claude Fotos lesen dürfen – das ist in dieser Ansicht nicht verfügbar.</p>'}
+  <p class="status" id="pkMsg" role="status">${packScan?'':'Tabelle „pro 100 g“ scharf und gerade aufnehmen, am besten mit Produktnamen.'}</p><div id="pkForm"></div>`;
+  $('#pkX').onclick=packClose;const f=$('#pkFoto');if(f)f.onchange=e=>{const x=e.target.files[0];e.target.value='';if(x)packFoto(x)};
+  if(packScan)packScan.start();c.scrollIntoView({block:'start'})}
+async function packFoto(file){const run=++packRun;if(packScan)packScan.stop();$('#pkForm').innerHTML='';packMsg('Claude liest die Tabelle …');
+  try{const b=await shrink(file,1500,.85,false),r=await ask(`Lies die Nährwerttabelle auf dieser Lebensmittelpackung ab. Nur ablesen, nichts schätzen: Was nicht lesbar ist, ist null. Alle Werte pro 100 g bzw. 100 ml. Steht nur eine Portionsspalte da, rechne mit der angegebenen Portionsgröße auf 100 um. kcal, nicht kJ.
+Antworte NUR mit JSON: {"name":"Marke und Produkt, leer wenn nicht sichtbar","unit":"g|ml","kcal":null,"eiweiss":null,"kh":null,"zucker":null,"fett":null,"ballast":null,"portion":null,"pack":null}
+portion = Portionsgröße in g/ml, pack = Packungsinhalt in g/ml, falls aufgedruckt.`,{images:[b],modelTier:'default'});
+    if(run!==packRun)return;const p=packNorm({...r,src:'foto'});if(p.kcal===null)throw{message:'Keine Nährwerttabelle erkannt – näher ran und nochmal.'};packShow(p)}
+  catch(e){if(run===packRun)packMsg((e&&e.message)||'Lesen fehlgeschlagen – bitte nochmal')}}
+function packShow(p){packP=p;packMsg('');const g0=p.portion||(p.pack&&p.pack<=250?p.pack:100),q=[...new Set([p.portion,p.pack,100].filter(Boolean))].slice(0,3),l=g=>g===p.portion?'Portion':g===p.pack?'Ganze Packung':'100 '+p.unit;
+  const mk=(p.eiweiss||0)*4+(p.kh||0)*4+(p.fett||0)*9,odd=p.kh!=null&&p.fett!=null&&p.kcal>=40&&Math.abs(mk-p.kcal)>Math.max(40,p.kcal*.3),v=x=>x==null?'–':String(Math.round(x*10)/10).replace('.',',');
+  $('#pkForm').innerHTML=`<div class="pk-form"><label>Produkt<input type="text" id="pkName" maxlength="80" value="${esc(p.name)}" placeholder="z.B. Skyr natur"></label>
+  <label>Gegessen in ${p.unit}<input id="pkG" inputmode="decimal" value="${String(g0).replace('.',',')}"></label>
+  <div class="row">${q.map(g=>`<button class="ghost sm" data-pkg="${g}">${l(g)}${g===100&&l(g)==='100 '+p.unit?'':' · '+fmt(g)+' '+p.unit}</button>`).join('')}</div>
+  <p class="pk-res num" id="pkRes" style="white-space:normal"></p>
+  ${odd?'<p class="pk-warn">Eiweiß, Kohlenhydrate und Fett passen nicht zu den kcal. Bitte mit der Packung vergleichen.</p>':''}${p.gluten&&S.profile.gf?'<p class="pk-warn">Enthält laut Datenbank Gluten.</p>':''}
+  <p class="note" style="margin:0">Pro 100 ${p.unit}: ${fmt(p.kcal)} kcal, Eiweiß ${v(p.eiweiss)} g, KH ${v(p.kh)} g, Fett ${v(p.fett)} g, Ballaststoffe ${v(p.ballast)} g.${p.src==='off'?' Quelle: <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener noreferrer">Open Food Facts</a> (ODbL), von Nutzern gepflegt – kurz mit der Packung vergleichen.':' Von der Packung abgelesen – kurz vergleichen.'}</p>
+  <div class="row"><span class="sp"></span><button class="pri" id="pkOk">Übernehmen</button></div></div>`;
+  const calc=()=>{const g=num($('#pkG').value),i=g>0?packItem(p,g):null;$('#pkRes').innerHTML=i?`<b>${fmt(i.kcal)} kcal</b> · ${fmt(i.eiweiss)} g Eiweiß`:'Menge eintragen'};calc();
+  $('#pkG').oninput=calc;$('#pkForm').onclick=e=>{const b=e.target.closest('[data-pkg]');if(b){$('#pkG').value=b.dataset.pkg.replace('.',',');calc()}};$('#pkOk').onclick=packTake;$('#packCard').scrollIntoView({block:'start'})}
+function packTake(){const p=packP;if(!p)return;const g=num($('#pkG').value),name=$('#pkName').value.trim();if(!name){toast('Produktname fehlt');return $('#pkName').focus()}if(!(g>0&&g<=5000)){toast('Menge zwischen 1 und 5.000 eintragen');return $('#pkG').focus()}
+  if(pending&&pending.nach)return toast('Zuerst die offene 2. Portion speichern oder verwerfen');
+  if(!pending)pending={slot:selSlot(),text:$('#desc').value.trim(),thumb:'',items:[],tipp:''};pending.items=pending.items.filter(i=>i.name||+i.kcal);
+  p.name=name;pending.items.push(packItem(p,g));packClose();renderPending();if(window.draftSave)draftSave();$('#pending').scrollIntoView({block:'nearest'})}
+$('#packBtn').onclick=()=>$('#packCard').hidden?packOpen():packClose();
+
 function hebelAdd(x){if(!pending)pending={slot:selSlot(),text:'',thumb:'',items:[],tipp:''};pending.items=pending.items.filter(i=>i.name||+i.kcal);
   pending.items.push({name:x.name,menge:x.menge,kcal:x.kcal,eiweiss:x.eiweiss,ampel:x.ampel,kh:x.kh,fett:x.fett,ballast:x.ballast});renderPending();toast(`${x.name} hinzugefügt (${pending.items.length} Positionen)`,['Zum Speichern',()=>{show('heute');$('#pending').scrollIntoView({behavior:'smooth'})}])}
 function renderHebel(){const el=$('#hebel');if(!el)return;const agg={};let days=0;
@@ -1086,7 +1165,7 @@ ${its0.some(i=>i.man)?`Diese Positionen hat die Person selbst eingetragen/geänd
 Übernimm die Positionen, ergänze Fehlendes aus der Beschreibung, entferne was laut Beschreibung nicht gegessen wurde und passe Mengen an. Realistische Portionen (österreichische Küche). Ampel für eine Abnehmphase: gruen = niedrige Energiedichte, eiweiß- oder ballaststoffreich; gelb = in Maßen ok (Brot, Beilagen, Käse, Nüsse); rot = Frittiertes, Panier, fette Wurst, Gebäck, Süßes, Alkohol. Keine Tipps zu Getränken.
 Antworte NUR mit JSON: {"items":[{"name":"kurzer Name","menge":"z.B. 150 g","kcal":0,"eiweiss":0,"kh":0,"fett":0,"ballast":0,"ampel":"gruen|gelb|rot"}],"tipp":"ein konkreter Tausch-Vorschlag, max. 20 Wörter; leer wenn alles passt"}`,{modelTier:'default'});
     const its=(r&&Array.isArray(r.items)?r.items:[]).map(clean).filter(i=>i.name);if(!its.length)throw{message:'Nichts erkannt – bitte genauer beschreiben.'};
-    const nz=x=>String(x||'').toLowerCase().replace(/[^a-zäöüß0-9]/g,'');its0.filter(m=>m.man).forEach(m=>{const k=nz(m.name);let h=its.find(i=>nz(i.name)===k)||its.find(i=>{const j=nz(i.name);return j&&k&&(j.includes(k)||k.includes(j))});if(!h){h={...clean(m),kh:m.kh,fett:m.fett,ballast:m.ballast};its.push(h)}else if(m.manK){h.kcal=clean(m).kcal;h.eiweiss=clean(m).eiweiss}h.man=1;if(m.manK)h.manK=1});pending.items=its;pending.tipp=String((r&&r.tipp)||'').slice(0,200);renderPending();toast('Neu berechnet – prüfen und speichern')}
+    const nz=x=>String(x||'').toLowerCase().replace(/[^a-zäöüß0-9]/g,'');its0.filter(m=>m.man).forEach(m=>{const k=nz(m.name);let h=its.find(i=>nz(i.name)===k)||its.find(i=>{const j=nz(i.name);return j&&k&&(j.includes(k)||k.includes(j))});if(!h){h={...clean(m),kh:m.kh,fett:m.fett,ballast:m.ballast};its.push(h)}else if(m.manK){h.kcal=clean(m).kcal;h.eiweiss=clean(m).eiweiss}if(m.pk&&m.manK){h.kh=m.kh;h.fett=m.fett;h.ballast=m.ballast;h.menge=m.menge;h.pk=1}h.man=1;if(m.manK)h.manK=1});pending.items=its;pending.tipp=String((r&&r.tipp)||'').slice(0,200);renderPending();toast('Neu berechnet – prüfen und speichern')}
   catch(e){if(e&&e.code==='not_granted'){sample=null;updateAI()}toast((e&&e.message)||'Berechnen fehlgeschlagen')}
   finally{const x=$('[data-act=recalc]');if(x){x.disabled=false;x.textContent='Neu rechnen'}}}
 const SET={apiKey:'',model:'claude-sonnet-5-5',backupEncrypt:true};
