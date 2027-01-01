@@ -1,7 +1,7 @@
 // Mein Teller Service Worker: hält die App offline verfügbar. Einträge liegen in IndexedDB, nicht hier.
 // Bei jedem Release CACHE, APP_VERSION in index.html und version.json gemeinsam erhöhen.
-const CACHE = 'mein-teller-2026.12.22-1';
-const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
+const CACHE = 'mein-teller-2027.01.01-1';
+const SHELL = ['./', './index.html', './manifest.json', './zxing-ean.js', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, {cache: 'reload'})))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 const fresh = async (req, key) => {                       // erst Netz, offline aus dem Cache

@@ -1,6 +1,6 @@
 # Mein Teller
 
-Ess-, Trainings- und Gewichtstracker für Handy und PC. Mahlzeiten per Text, Foto oder Lebensmittel-Liste eintragen, Tagesteller in Ampelfarben, Gewicht, Bauch/Brust, BMI, Kantinen-Speiseplan, Trainingsprogramme.
+Ess-, Trainings- und Gewichtstracker für Handy und PC. Mahlzeiten per Text, Foto, Barcode oder Lebensmittel-Liste eintragen, Tagesteller in Ampelfarben, Gewicht, Bauch/Brust, BMI, Kantinen-Speiseplan, Trainingsprogramme.
 
 **App öffnen:** https://bernhard1337.github.io/Mein-Teller---My-plate/
 
@@ -13,6 +13,10 @@ Ess-, Trainings- und Gewichtstracker für Handy und PC. Mahlzeiten per Text, Fot
 - Alle Einträge bleiben **nur auf deinem Gerät** (IndexedDB im Browser). Kein Server, kein Konto.
 - Handy und PC sind getrennt. Übertragen: Profil → Backup erstellen → am anderen Gerät „Wiederherstellen“.
 - Browser-Daten löschen = Einträge weg. Deshalb regelmäßig Backup machen (optional mit Passwort verschlüsselt).
+- Barcode-Suche: Nur die Barcode-Nummer geht an Open Food Facts (dabei sieht der Dienst wie jede Webseite die IP-Adresse). Das Kamerabild bleibt auf dem Gerät.
+
+## Barcode-Scanner
+Heute → „Barcode“: Kamera an den Strichcode halten oder Nummer eintippen, Menge in g/ml eintragen, übernehmen. Produktdaten: [Open Food Facts](https://world.openfoodfacts.org) (ODbL), von Nutzern gepflegt, daher kurz mit der Packung vergleichen. Braucht Internet.
 
 ## KI-Funktionen (optional)
 Für kcal-Schätzung aus Text/Foto, Speiseplan-Erkennung, Ideen und Feedback braucht die App einen eigenen **Claude-API-Key**:
@@ -28,6 +32,7 @@ Ohne Key funktionieren Eintragen per Hand, Lebensmittel-Liste, Statistik und Tra
 | `index.html` | die komplette App |
 | `manifest.json` | Installation als App |
 | `sw.js` | Offline-Betrieb |
+| `zxing-ean.js` | Barcode-Erkennung für Browser ohne eigene (aus @zxing/library 0.23.0, Apache-2.0) |
 | `icon-*.png`, `apple-touch-icon.png` | App-Icons |
 | `version.json` | Versionsstand |
 
